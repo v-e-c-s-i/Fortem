@@ -55,11 +55,6 @@ android {
     }
 
     packaging {
-        jniLibs {
-            // Oboe из того же официального AAR также находится в src/main/jniLibs.
-            // Если Prefab включит свою копию, оставляем одну идентичную библиотеку.
-            pickFirsts += "lib/*/liboboe.so"
-        }
         resources {
             excludes += "/META-INF/{AL2.0,LGPL2.1}"
         }
