@@ -2,7 +2,21 @@
 
 [Русский](RELEASE.md) · **English**
 
-Fortem **1.0.3** · Android `versionCode 78`.
+Fortem **1.0.4** · Android `versionCode 79`.
+
+## Reproducibility check
+
+Run `./gradlew --no-build-cache :app:assembleRelease` in two clean copies
+of the same commit with separate paths and `GRADLE_USER_HOME` directories.
+Compare SHA-256 hashes of `app/build/outputs/apk/release/app-release-unsigned.apk`.
+Run `python3 tests/compare_release_apks.py first.apk second.apk` with both paths.
+Check both APKs for `libfortem-audio.so`, `libc++_shared.so` and `liboboe.so`
+on arm64-v8a, armeabi-v7a, x86 and x86_64.
+
+Oboe comes from Google Maven via Prefab. For RelWithDebInfo, `-g0` keeps
+debug paths out of the audio library's Build ID. Debug builds retain symbols.
+After signing, check reproducibility with `apksigcopier compare` and the
+certificate with `apksigner verify --print-certs`.
 
 ## Project and dependencies
 

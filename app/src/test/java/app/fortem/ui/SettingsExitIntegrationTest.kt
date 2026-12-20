@@ -102,6 +102,7 @@ class SettingsExitIntegrationTest {
 
     @Test fun compactSplitWindowMovesTheMapBelowTheKeysAndKeepsTheNoteInTheToolbar() {
         showScreen()
+        compose.mainClock.autoAdvance = true
         val map = compose.onNodeWithTag("keyboard-map", useUnmergedTree = true)
         val piano = compose.onNodeWithContentDescription("Piano keyboard from A0 to C8")
         val note = compose.onNodeWithTag("active-note", useUnmergedTree = true)
@@ -109,7 +110,7 @@ class SettingsExitIntegrationTest {
 
         assertTrue(map.fetchSemanticsNode().boundsInRoot.bottom < piano.fetchSemanticsNode().boundsInRoot.top)
         compose.runOnIdle { compactWindow = true }
-        compose.mainClock.advanceTimeBy(250)
+        compose.waitForIdle()
         val pianoBounds = piano.fetchSemanticsNode().boundsInRoot
         val mapBounds = map.fetchSemanticsNode().boundsInRoot
         val noteBounds = note.fetchSemanticsNode().boundsInRoot
@@ -121,7 +122,7 @@ class SettingsExitIntegrationTest {
         assertEquals(pedalBounds.center.y, noteBounds.center.y, 1f)
 
         compose.runOnIdle { compactWindow = false }
-        compose.mainClock.advanceTimeBy(250)
+        compose.waitForIdle()
         assertTrue(map.fetchSemanticsNode().boundsInRoot.bottom < piano.fetchSemanticsNode().boundsInRoot.top)
     }
 
@@ -129,12 +130,13 @@ class SettingsExitIntegrationTest {
         compactWindow = true
         simulatedCornerPadding = 72
         showScreen()
+        compose.mainClock.autoAdvance = true
         val map = compose.onNodeWithTag("keyboard-map", useUnmergedTree = true)
         val host = compose.onNodeWithTag("window-host", useUnmergedTree = true)
         var previous = map.fetchSemanticsNode().boundsInRoot.bottom
         for (height in listOf(350, 190, 330)) {
             compose.runOnIdle { splitHeight = height }
-            compose.mainClock.advanceTimeBy(250)
+            compose.waitForIdle()
             val hostBounds = host.fetchSemanticsNode().boundsInRoot
             val mapBounds = map.fetchSemanticsNode().boundsInRoot
             // Only the 2 dp surface gutter remains, never a synthetic display-corner inset.

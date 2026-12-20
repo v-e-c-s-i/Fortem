@@ -2,7 +2,7 @@
 
 [Русский](USER_GUIDE.md) · **English**
 
-For Fortem **1.0.3** on Android and **1.0.3** on iPhone and iPad.
+For Fortem **1.0.4** on Android and **1.0.3** on iPhone and iPad.
 
 ## Window size on Android
 

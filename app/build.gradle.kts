@@ -10,12 +10,15 @@ android {
     namespace = "app.fortem"
     compileSdk = 37
 
+    // Не включаем зашифрованные сведения о зависимостях в подписанный APK.
+    dependenciesInfo { includeInApk = false }
+
     defaultConfig {
         applicationId = "app.fortem"
         minSdk = 27
         targetSdk = 37
-        versionCode = 78
-        versionName = "1.0.3"
+        versionCode = 79
+        versionName = "1.0.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

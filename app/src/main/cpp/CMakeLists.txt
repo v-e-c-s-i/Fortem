@@ -14,6 +14,8 @@ find_package(oboe REQUIRED CONFIG)
 
 target_compile_features(fortem-audio PRIVATE cxx_std_20)
 target_compile_options(fortem-audio PRIVATE -Wall -Wextra -Wpedantic)
+# Отладочные пути влияют на Build ID даже после strip. Сохраняем сам ID.
+target_compile_options(fortem-audio PRIVATE "$<$<CONFIG:RelWithDebInfo>:-g0>")
 
 target_link_libraries(
     fortem-audio

@@ -1,6 +1,6 @@
 **Русский** · [English](README.en.md)
 
-**Android · iPhone · iPad · 1.0.3**
+**Android 1.0.4 · iPhone / iPad 1.0.3**
 
 [Релизы](https://github.com/v-e-c-s-i/Fortem/releases) · [Руководство](docs/USER_GUIDE.md) · [iPhone и iPad](apple/README.md)
 
@@ -12,7 +12,7 @@
   <p>
     <img src="https://img.shields.io/badge/Android-8.1%2B-91bda9?style=flat-square" alt="Android 8.1+">
     <img src="https://img.shields.io/badge/iOS%20%2F%20iPadOS-16%2B-91bda9?style=flat-square" alt="iOS / iPadOS 16+">
-    <img src="https://img.shields.io/badge/source-1.0.3-91bda9?style=flat-square" alt="Source version 1.0.3">
+    <img src="https://img.shields.io/badge/Android_source-1.0.4-91bda9?style=flat-square" alt="Android source 1.0.4">
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--only-91bda9?style=flat-square" alt="GPL-3.0-only"></a>
   </p>
 </div>

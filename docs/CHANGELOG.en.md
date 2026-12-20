@@ -2,6 +2,12 @@
 
 [Русский](CHANGELOG.md) · **English**
 
+## 1.0.4 · Android (79)
+
+Updated Oboe packaging for reproducible Android builds. The interface, sound and recording formats are unchanged.
+
+The audio library’s Build ID no longer depends on the project path.
+
 ## 1.0.3
 
 First release in this repository: Android 1.0.3 and iOS/iPadOS 1.0.3 (build 19).
